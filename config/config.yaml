@@ -1,0 +1,33 @@
+# Central experiment configuration. Load with src.utils.config.load_config().
+project:
+  name: project-name
+  seed: 42
+
+data:
+  source: example_api          # e.g. yfinance, binance, csv
+  tickers: [AAPL, MSFT, GOOG]
+  start_date: "2015-01-01"
+  end_date: "2024-12-31"
+  frequency: 1d
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+
+features:
+  momentum_windows: [21, 63, 252]
+  volatility_window: 21
+
+model:
+  name: baseline
+  params: {}
+  train:
+    walk_forward: true
+    train_window_days: 756
+    test_window_days: 63
+    embargo_days: 5           # gap between train and test to limit leakage
+
+backtest:
+  initial_capital: 1_000_000
+  transaction_cost_bps: 5
+  slippage_bps: 2
+  rebalance: 1d
